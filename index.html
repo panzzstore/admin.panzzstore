@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Panzz Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>Panzz Admin</span>
+                </div>
+            </div> 
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-tab="products">
+                    <i class="fas fa-box"></i> Manajemen Produk
+                </button>
+                <button class="nav-btn" data-tab="add">
+                    <i class="fas fa-plus-circle"></i> Tambah Produk
+                </button>
+                <button class="nav-btn" data-tab="games">
+                    <i class="fas fa-gamepad"></i> Manajemen Game
+                </button>
+                <button class="nav-btn" data-tab="testimonials">
+                    <i class="fas fa-star"></i> Testimonial
+                </button>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1 id="page-title">Manajemen Produk</h1>
+                <div class="header-actions">
+                    <button class="btn-refresh" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </header>
+
+            <section class="tab-content" id="products-tab">
+                <div class="products-list" id="productsList">
+                    <!-- Products will be rendered here -->
+                </div>
+            </section>
+
+            <section class="tab-content" id="add-tab" style="display: none;">
+                <form id="productForm" class="product-form">
+                    <div class="form-section">
+                        <h3>Informasi Umum</h3>
+                        <div class="form-group">
+                            <label>Judul Produk</label>
+                            <input type="text" id="title" required placeholder="Contoh: Akun Mobile Legends - Mythic">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Game</label>
+                                <select id="game" required>
+                                    <option value="">Pilih Game</option>
+                                    <!-- Games will be loaded dynamically -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Badge</label>
+                                <input type="text" id="badge" placeholder="Contoh: Best Seller">
+                            </div>
+                            <div class="form-group">
+                                <label>Icon (Font Awesome)</label>
+                                <input type="text" id="icon" placeholder="Contoh: fas fa-crown">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Harga (Teks)</label>
+                                <input type="text" id="price" placeholder="Contoh: Rp 2.500.000" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Harga (Angka)</label>
+                                <input type="number" id="priceNum" placeholder="Contoh: 2500000" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Fitur, Spesifikasi & Kekurangan</h3>
+                        <div class="dynamic-list" id="featuresList">
+                            <label>Fitur (pisahkan dengan baris baru)</label>
+                            <textarea id="features" rows="4" placeholder="Contoh:&#10;Rank Mythic&#10;100+ Hero"></textarea>
+                        </div>
+                        <div class="dynamic-list" id="specList">
+                            <label>Spesifikasi (pisahkan dengan baris baru)</label>
+                            <textarea id="spec" rows="4" placeholder="Contoh:&#10;Rank: Mythic (Season 25)&#10;Hero: 105"></textarea>
+                        </div>
+                        <div class="dynamic-list" id="minusList">
+                            <label>Kekurangan (pisahkan dengan baris baru)</label>
+                            <textarea id="minus" rows="4" placeholder="Contoh:&#10;Tidak ada minus&#10;Full data lengkap"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Upload Foto Produk</h3>
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & Drop foto di sini atau klik untuk upload</p>
+                            <input type="file" id="photoInput" accept="image/*" multiple>
+                        </div>
+                        <div class="photo-preview" id="photoPreview"></div>
+                        <p class="form-note">Atau masukkan URL foto (pisahkan dengan baris baru)</p>
+                        <textarea id="photos" rows="2" placeholder="https://example.com/photo1.jpg&#10;https://example.com/photo2.jpg"></textarea>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Data Akun (Opsional - untuk pembelian otomatis)</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email Akun</label>
+                                <input type="email" id="email" placeholder="opsional">
+                            </div>
+                            <div class="form-group">
+                                <label>Password Email</label>
+                                <input type="text" id="passwordEmail" placeholder="opsional">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Password Akun Game</label>
+                                <input type="text" id="passwordAccount" placeholder="opsional">
+                            </div>
+                            <div class="form-group">
+                                <label>Server</label>
+                                <input type="text" id="server" placeholder="opsional">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Pertanyaan Keamanan</label>
+                                <input type="text" id="securityQuestion" placeholder="opsional">
+                            </div>
+                            <div class="form-group">
+                                <label>Jawaban Keamanan</label>
+                                <input type="text" id="securityAnswer" placeholder="opsional">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">Batal</button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Simpan Produk
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="tab-content" id="games-tab" style="display: none;">
+                <div class="form-section">
+                    <h3>Tambah Game Baru</h3>
+                    <form id="gameForm" class="game-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nama Game</label>
+                                <input type="text" id="gameName" required placeholder="Contoh: PUBG Mobile">
+                            </div>
+                            <div class="form-group">
+                                <label>Kode Game</label>
+                                <input type="text" id="gameCode" required placeholder="Contoh: pubg">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Icon (Font Awesome)</label>
+                            <input type="text" id="gameIcon" placeholder="Contoh: fas fa-gamepad" value="fas fa-gamepad">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Tambah Game
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="games-list" id="gamesList">
+                    <!-- Games will be rendered here -->
+                </div>
+            </section>
+
+            <section class="tab-content" id="testimonials-tab" style="display: none;">
+                <div class="form-section">
+                    <h3>Tambah Testimonial Admin</h3>
+                    <form id="testimonialForm" class="testimonial-form">
+                        <div class="form-group">
+                            <label>Nama</label>
+                            <input type="text" id="testimonialName" required placeholder="Nama Pelanggan">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Game</label>
+                                <select id="testimonialGame" required>
+                                    <option value="">Pilih Game</option>
+                                    <!-- Games will be loaded dynamically -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Rating</label>
+                                <select id="testimonialRating" required>
+                                    <option value="5">5 Bintang</option>
+                                    <option value="4">4 Bintang</option>
+                                    <option value="3">3 Bintang</option>
+                                    <option value="2">2 Bintang</option>
+                                    <option value="1">1 Bintang</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Testimoni</label>
+                            <textarea id="testimonialText" rows="4" required placeholder="Masukkan testimoni..."></textarea>
+                        </div>
+                        <div class="form-section">
+                            <h3>Upload Foto Testimoni</h3>
+                            <div class="upload-area" id="testimonialUploadArea">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Drag & Drop foto di sini atau klik untuk upload</p>
+                                <input type="file" id="testimonialPhotoInput" accept="image/*">
+                            </div>
+                            <div class="photo-preview" id="testimonialPhotoPreview"></div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Tambah Testimoni
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="testimonials-list" id="testimonialsList">
+                    <!-- Testimonials will be rendered here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="editModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2>Edit Produk</h2>
+                <button class="modal-close" id="closeEditModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="editModalBody">
+                <!-- Form edit akan di-render disini -->
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="deleteModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-dialog small">
+            <div class="modal-header">
+                <h2>Hapus Produk?</h2>
+                <button class="modal-close" id="closeDeleteModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Anda yakin ingin menghapus produk ini? Tindakan ini tidak dapat dibatalkan.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDelete">Batal</button>
+                <button class="btn btn-danger" id="confirmDelete">
+                    <i class="fas fa-trash"></i> Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="deleteTestimonialModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-dialog small">
+            <div class="modal-header">
+                <h2>Hapus Testimonial?</h2>
+                <button class="modal-close" id="closeDeleteTestimonialModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Anda yakin ingin menghapus testimonial ini?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDeleteTestimonial">Batal</button>
+                <button class="btn btn-danger" id="confirmDeleteTestimonial">
+                    <i class="fas fa-trash"></i> Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="deleteGameModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-dialog small">
+            <div class="modal-header">
+                <h2>Hapus Game?</h2>
+                <button class="modal-close" id="closeDeleteGameModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Anda yakin ingin menghapus game ini? SEMUA PRODUK yang terkait dengan game ini juga akan dihapus!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelDeleteGame">Batal</button>
+                <button class="btn btn-danger" id="confirmDeleteGame">
+                    <i class="fas fa-trash"></i> Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
