@@ -419,6 +419,9 @@ async function saveProduct() {
         formData.append(key, data[key]);
     }
 
+    console.log('Saving product to:', API_BASE);
+    console.log('Form data:', data);
+
     try {
         const url = editingProductId
             ? `${API_BASE}/products/${editingProductId}`
@@ -430,13 +433,19 @@ async function saveProduct() {
             body: formData
         });
 
-        if (!res.ok) throw new Error('Failed to save product');
+        console.log('Response status:', res.status);
+        if (!res.ok) {
+            const errorData = await res.json().catch(() => ({ error: 'Unknown error' }));
+            console.error('Error response:', errorData);
+            throw new Error(errorData.error || 'Failed to save product');
+        }
 
         alert(editingProductId ? 'Produk berhasil diupdate!' : 'Produk berhasil ditambahkan!');
         resetForm();
         loadProducts();
         switchTab('products');
     } catch (err) {
+        console.error('Save error:', err);
         alert('Gagal menyimpan produk: ' + err.message);
     }
 }
@@ -452,18 +461,26 @@ async function saveTestimonial() {
     formData.append('rating', document.getElementById('testimonialRating').value);
     formData.append('text', document.getElementById('testimonialText').value);
 
+    console.log('Saving testimonial to:', API_BASE);
+
     try {
         const res = await fetch(`${API_BASE}/admin/testimonials`, {
             method: 'POST',
             body: formData
         });
 
-        if (!res.ok) throw new Error('Failed to save testimonial');
+        console.log('Response status:', res.status);
+        if (!res.ok) {
+            const errorData = await res.json().catch(() => ({ error: 'Unknown error' }));
+            console.error('Error response:', errorData);
+            throw new Error(errorData.error || 'Failed to save testimonial');
+        }
 
         alert('Testimonial berhasil ditambahkan!');
         resetTestimonialForm();
         loadTestimonials();
     } catch (err) {
+        console.error('Save error:', err);
         alert('Gagal menyimpan testimonial: ' + err.message);
     }
 }
@@ -532,11 +549,14 @@ function initModals() {
     document.getElementById('confirmDelete').addEventListener('click', async () => {
         if (deletingProductId) {
             try {
-                await fetch(`${API_BASE}/products/${deletingProductId}`, { method: 'DELETE' });
+                console.log('Deleting product:', deletingProductId);
+                const res = await fetch(`${API_BASE}/products/${deletingProductId}`, { method: 'DELETE' });
+                if (!res.ok) throw new Error('Failed to delete product');
                 alert('Produk berhasil dihapus!');
                 loadProducts();
             } catch (err) {
-                alert('Gagal menghapus produk');
+                console.error('Delete error:', err);
+                alert('Gagal menghapus produk: ' + err.message);
             }
         }
         document.getElementById('deleteModal').classList.remove('active');
@@ -554,11 +574,14 @@ function initModals() {
     document.getElementById('confirmDeleteTestimonial').addEventListener('click', async () => {
         if (deletingTestimonialId) {
             try {
-                await fetch(`${API_BASE}/admin/testimonials/${deletingTestimonialId}`, { method: 'DELETE' });
+                console.log('Deleting testimonial:', deletingTestimonialId);
+                const res = await fetch(`${API_BASE}/admin/testimonials/${deletingTestimonialId}`, { method: 'DELETE' });
+                if (!res.ok) throw new Error('Failed to delete testimonial');
                 alert('Testimonial berhasil dihapus!');
                 loadTestimonials();
             } catch (err) {
-                alert('Gagal menghapus testimonial');
+                console.error('Delete error:', err);
+                alert('Gagal menghapus testimonial: ' + err.message);
             }
         }
         document.getElementById('deleteTestimonialModal').classList.remove('active');
